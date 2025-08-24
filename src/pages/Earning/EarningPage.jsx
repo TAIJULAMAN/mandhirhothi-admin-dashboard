@@ -3,6 +3,7 @@ import TransactionTable from "./TransactionTable";
 import { useGetEarningsStatsQuery } from "../../redux/api/Earnings/statsApi";
 import PageHeading from "../../Components/Shared/PageHeading";
 import { IoSearch } from "react-icons/io5";
+import Loader from "../../Components/Shared/Loaders/Loader";
 
 function EarningPage() {
   const { data, isLoading } = useGetEarningsStatsQuery();
@@ -27,7 +28,7 @@ function EarningPage() {
   ];
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <Loader></Loader>
   }
 
   return (
@@ -58,7 +59,7 @@ function EarningPage() {
           <div
             className={`w-full ${
               index !== cardData.length - 1
-                ? "border-r-2 border-gray-800 pr-6"
+                ? "border-r-2 border-gray-800 md:pr-6 p-2"
                 : "pl-6"
             }`}
             key={index}
